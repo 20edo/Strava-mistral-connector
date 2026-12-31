@@ -39,7 +39,8 @@ export interface McpContext {
   garmin?: GarminClient;
 }
 
-export type ToolHandler = (args: Record<string, unknown>, ctx: McpContext) => Promise<JsonValue>;
+// Handlers may return any serializable value; it is stringified at the JSON-RPC boundary.
+export type ToolHandler = (args: Record<string, unknown>, ctx: McpContext) => Promise<unknown>;
 
 export interface ToolDef {
   name: string;
@@ -293,7 +294,7 @@ export async function handleRpc(req: RpcRequest, ctx: McpContext): Promise<Recor
       if (!tool) return rpcError(req.id, -32602, `Unknown tool: ${name}`);
       const args = (req.params?.arguments ?? {}) as Record<string, unknown>;
       try {
-        const data = await tool.handler(args, ctx);
+        const data = await tool.handler(args, ctx) as JsonValue;
         return rpcResult(req.id, { content: [{ type: 'text', text: JSON.stringify(data, null, 2) }] });
       } catch (err) {
         return rpcResult(req.id, {
