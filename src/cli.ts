@@ -3,9 +3,9 @@
  * CLI: STRAVA_CLIENT_ID, STRAVA_CLIENT_SECRET, STRAVA_ACCESS_TOKEN,
  * STRAVA_REFRESH_TOKEN, STRAVA_EXPIRES_AT, MISTRAL_API_KEY
  */
-import { StravaClient } from './strava';
-import { MistralClient } from './mistral';
-import { coachOnRecentActivities } from './connector';
+import { StravaClient } from './strava.js';
+import { MistralClient } from './mistral.js';
+import { coachOnRecentActivities } from './connector.js';
 
 async function main() {
   const required = ['STRAVA_CLIENT_ID', 'STRAVA_CLIENT_SECRET', 'STRAVA_ACCESS_TOKEN', 'STRAVA_REFRESH_TOKEN', 'STRAVA_EXPIRES_AT', 'MISTRAL_API_KEY'];

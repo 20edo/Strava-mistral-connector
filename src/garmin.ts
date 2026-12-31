@@ -1,17 +1,5 @@
-/**
- * Garmin Health (Wellness REST) API client with OAuth 1.0a HMAC-SHA1 signing.
- *
- * Requires access to the Garmin Connect Developer Program:
- *   1. Apply at https://developer.garmin.com/garmin-connect-api/ (Health API)
- *   2. Get your consumer key/secret
- *   3. Exchange your user approval for a user access token/secret
- *      (Garmin provides a token-exchange endpoint once you are approved)
- *
- * Env: GARMIN_CONSUMER_KEY, GARMIN_CONSUMER_SECRET,
- *      GARMIN_USER_ACCESS_TOKEN, GARMIN_USER_ACCESS_TOKEN_SECRET
- */
 import crypto from 'node:crypto';
-import type { FetchLike } from './strava';
+import type { FetchLike } from './strava.js';
 
 const BASE = 'https://apis.garmin.com';
 

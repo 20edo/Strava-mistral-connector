@@ -1,4 +1,4 @@
-import type { FetchLike } from './strava';
+import type { FetchLike } from './strava.js';
 
 export interface ChatMessage {
   role: 'system' | 'user' | 'assistant';

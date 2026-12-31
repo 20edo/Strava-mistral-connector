@@ -15,10 +15,10 @@
  *   PORT                 listen port (default 8080)
  */
 import http from 'node:http';
-import { StravaClient, type StravaActivity } from './strava';
-import { MistralClient } from './mistral';
-import { GarminClient } from './garmin';
-import { buildWeeklySummary, formatKm, formatDuration, pace } from './connector';
+import { StravaClient, type StravaActivity } from './strava.js';
+import { MistralClient } from './mistral.js';
+import { GarminClient } from './garmin.js';
+import { buildWeeklySummary, formatKm, formatDuration, pace } from './connector.js';
 
 // ---------- JSON-RPC / MCP plumbing ----------
 
@@ -284,7 +284,7 @@ export async function handleRpc(req: RpcRequest, ctx: McpContext): Promise<Recor
     case 'ping':
       return rpcResult(req.id, {});
     case 'tools/list':
-      return rpcResult(req.id, { tools: toolCatalog() });
+      return rpcResult(req.id, { tools: toolCatalog() } as unknown as JsonValue);
     case 'tools/call': {
       const name = String(req.params?.name ?? '');
       const tool = TOOLS.find((t) => t.name === name);
