@@ -29,7 +29,9 @@ interface RpcRequest {
   params?: Record<string, unknown>;
 }
 
-type JsonValue = string | number | boolean | null | JsonValue[] | { [k: string]: JsonValue };
+// `undefined` is allowed in object properties: JSON.stringify drops those keys,
+// which is exactly the MCP-serialization behavior we want.
+type JsonValue = string | number | boolean | null | undefined | JsonValue[] | { [k: string]: JsonValue };
 
 export interface McpContext {
   strava: StravaClient;
